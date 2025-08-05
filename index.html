@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="description" content="App progresiva para entrenamientos personales y gestión de rutinas fitness">
+    <meta name="theme-color" content="#6366f1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="EntrenaFácil">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="msapplication-TileColor" content="#6366f1">
+    <meta name="msapplication-tap-highlight" content="no">
+    <title>EntrenaFácil - Dashboard</title>
+    <link href="https://cdn.replit.com/agent/bootstrap-agent-dark-theme.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgdmlld0JveD0iMCAwIDE5MiAxOTIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxOTIiIGhlaWdodD0iMTkyIiByeD0iMzAiIGZpbGw9InVybCgjZ3JhZGllbnQwKSIvPgo8ZGVmcz4KPGxpbmVhckdyYWRpZW50IGlkPSJncmFkaWVudDAiIHgxPSIwIiB5MT0iMCIgeDI9IjM4NCIgeTI9IjM4NCIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgo8c3RvcCBzdG9wLWNvbG9yPSIjNjM2NmYxIi8+CjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzhiNWNmNiIvPgo8L2xpbmVhckdyYWRpZW50Pgo8L2RlZnM+CjxwYXRoIGQ9Im01NiAxMTcgNzQtNDJ2ODRMNTYgMTE3WiIgZmlsbD0iI2ZmZiIvPgo8L3N2Zz4K">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark modern-navbar">
+        <div class="container">
+            <a class="navbar-brand modern-brand" href="index.html">
+                <div class="brand-icon">
+                    <i class="fas fa-dumbbell"></i>
+                </div>
+                <span class="brand-text">EntrenaFácil</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active modern-nav-link" href="index.html">
+                            <i class="fas fa-home me-2"></i>Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link modern-nav-link" href="routine.html">
+                            <i class="fas fa-list me-2"></i>Rutinas
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link modern-nav-link" href="history.html">
+                            <i class="fas fa-history me-2"></i>Historial
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link modern-nav-link" href="timer.html">
+                            <i class="fas fa-clock me-2"></i>Timer
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link modern-nav-link" href="calendar.html">
+                            <i class="fas fa-calendar me-2"></i>Calendario
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <!-- Welcome Section -->
+        <div class="row mb-5">
+            <div class="col-12">
+                <div class="welcome-section">
+                    <div class="welcome-content">
+                        <h1 class="welcome-title">¡Bienvenido de vuelta!</h1>
+                        <p class="welcome-subtitle">Hoy es <span id="currentDate"></span></p>
+                        <div class="welcome-decoration">
+                            <div class="decoration-circle decoration-circle-1"></div>
+                            <div class="decoration-circle decoration-circle-2"></div>
+                            <div class="decoration-circle decoration-circle-3"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Weekly Calendar -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">
+                            <i class="fas fa-calendar-week me-2"></i>Esta Semana
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="weeklyCalendar" class="d-flex justify-content-between">
+                            <!-- Weekly calendar will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="row mb-4">
+            <div class="col-md-6 mb-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <i class="fas fa-play-circle fa-3x text-success mb-3"></i>
+                        <h5 class="card-title">Iniciar Entrenamiento</h5>
+                        <p class="card-text">Comienza tu rutina del día</p>
+                        <button class="btn btn-success btn-lg" id="startTrainingBtn">
+                            <i class="fas fa-play me-2"></i>Entrenar
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 mb-3">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">Rutina Sugerida</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="suggestedRoutine">
+                            <p class="text-muted">No hay rutinas disponibles</p>
+                            <a href="routine.html" class="btn btn-outline-success btn-sm">
+                                <i class="fas fa-plus me-1"></i>Crear Rutina
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Progress This Week -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">
+                            <i class="fas fa-chart-line me-2"></i>Progreso Semanal
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row text-center">
+                            <div class="col-4">
+                                <div class="border-end">
+                                    <h4 class="text-success mb-1" id="weeklyWorkouts">0</h4>
+                                    <small class="text-muted">Entrenamientos</small>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="border-end">
+                                    <h4 class="text-info mb-1" id="weeklyTime">0</h4>
+                                    <small class="text-muted">Minutos</small>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <h4 class="text-warning mb-1" id="weeklyStreak">0</h4>
+                                <small class="text-muted">Racha</small>
+                            </div>
+                        </div>
+                        <div class="progress mt-3">
+                            <div class="progress-bar bg-success" role="progressbar" id="weeklyProgress" style="width: 0%"></div>
+                        </div>
+                        <small class="text-muted">Meta semanal: 3 entrenamientos</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Tools -->
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <div class="card">
+                    <div class="card-body text-center">
+                        <i class="fas fa-stopwatch fa-2x text-info mb-3"></i>
+                        <h5 class="card-title">Temporizador</h5>
+                        <a href="timer.html" class="btn btn-info">
+                            <i class="fas fa-clock me-2"></i>Abrir
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 mb-3">
+                <div class="card">
+                    <div class="card-body text-center">
+                        <i class="fas fa-history fa-2x text-warning mb-3"></i>
+                        <h5 class="card-title">Historial</h5>
+                        <a href="history.html" class="btn btn-warning">
+                            <i class="fas fa-list me-2"></i>Ver Historial
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Install App Modal -->
+    <div class="modal fade" id="installModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Instalar EntrenaFácil</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>¿Quieres instalar EntrenaFácil en tu dispositivo para acceso rápido?</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Ahora no</button>
+                    <button type="button" class="btn btn-success" id="installBtn">Instalar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/dataManager.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            app.init();
+            loadDashboard();
+        });
+
+        function loadDashboard() {
+            // Set current date
+            const today = new Date();
+            document.getElementById('currentDate').textContent = today.toLocaleDateString('es-ES', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+
+            // Load weekly calendar
+            loadWeeklyCalendar();
+            
+            // Load suggested routine
+            loadSuggestedRoutine();
+            
+            // Load weekly progress
+            loadWeeklyProgress();
+        }
+
+        function loadWeeklyCalendar() {
+            const today = new Date();
+            const startOfWeek = new Date(today);
+            startOfWeek.setDate(today.getDate() - today.getDay());
+            
+            const weeklyCalendar = document.getElementById('weeklyCalendar');
+            weeklyCalendar.innerHTML = '';
+            
+            for (let i = 0; i < 7; i++) {
+                const date = new Date(startOfWeek);
+                date.setDate(startOfWeek.getDate() + i);
+                
+                const sessions = dataManager.getSessionsByDate(date);
+                const hasWorkout = sessions.length > 0;
+                
+                const dayElement = document.createElement('div');
+                dayElement.className = `text-center p-2 rounded ${hasWorkout ? 'bg-success' : 'bg-secondary'} ${date.toDateString() === today.toDateString() ? 'border border-warning' : ''}`;
+                dayElement.innerHTML = `
+                    <div class="small">${date.toLocaleDateString('es-ES', { weekday: 'short' })}</div>
+                    <div class="fw-bold">${date.getDate()}</div>
+                    ${hasWorkout ? '<i class="fas fa-check-circle"></i>' : ''}
+                `;
+                
+                weeklyCalendar.appendChild(dayElement);
+            }
+        }
+
+        function loadSuggestedRoutine() {
+            const routines = dataManager.getRoutines();
+            const suggestedRoutineElement = document.getElementById('suggestedRoutine');
+            
+            if (routines.length > 0) {
+                const routine = routines[0]; // Get first routine as suggestion
+                suggestedRoutineElement.innerHTML = `
+                    <h6 class="mb-2">${routine.name}</h6>
+                    <p class="text-muted small mb-2">${routine.exercises.length} ejercicios</p>
+                    <button class="btn btn-success btn-sm" onclick="startTraining('${routine.id}')">
+                        <i class="fas fa-play me-1"></i>Iniciar
+                    </button>
+                `;
+            }
+        }
+
+        function loadWeeklyProgress() {
+            const today = new Date();
+            const startOfWeek = new Date(today);
+            startOfWeek.setDate(today.getDate() - today.getDay());
+            
+            const endOfWeek = new Date(startOfWeek);
+            endOfWeek.setDate(startOfWeek.getDate() + 6);
+            
+            const weeklySessions = dataManager.getSessionsByDateRange(startOfWeek, endOfWeek);
+            const totalMinutes = weeklySessions.reduce((sum, session) => sum + (session.duration || 0), 0);
+            
+            document.getElementById('weeklyWorkouts').textContent = weeklySessions.length;
+            document.getElementById('weeklyTime').textContent = totalMinutes;
+            document.getElementById('weeklyStreak').textContent = calculateStreak();
+            
+            const progress = Math.min((weeklySessions.length / 3) * 100, 100);
+            document.getElementById('weeklyProgress').style.width = progress + '%';
+        }
+
+        function calculateStreak() {
+            const sessions = dataManager.getAllSessions();
+            if (sessions.length === 0) return 0;
+            
+            let streak = 0;
+            const today = new Date();
+            const sortedSessions = sessions.sort((a, b) => new Date(b.date) - new Date(a.date));
+            
+            for (let session of sortedSessions) {
+                const sessionDate = new Date(session.date);
+                const diffDays = Math.floor((today - sessionDate) / (1000 * 60 * 60 * 24));
+                
+                if (diffDays === streak) {
+                    streak++;
+                } else {
+                    break;
+                }
+            }
+            
+            return streak;
+        }
+
+        function startTraining(routineId) {
+            if (routineId) {
+                localStorage.setItem('currentRoutineId', routineId);
+            }
+            window.location.href = 'train.html';
+        }
+
+        // Start training button
+        document.getElementById('startTrainingBtn').addEventListener('click', function() {
+            const routines = dataManager.getRoutines();
+            if (routines.length > 0) {
+                startTraining(routines[0].id);
+            } else {
+                if (confirm('No tienes rutinas creadas. ¿Quieres crear una ahora?')) {
+                    window.location.href = 'routine.html';
+                }
+            }
+        });
+    </script>
+</body>
+</html>

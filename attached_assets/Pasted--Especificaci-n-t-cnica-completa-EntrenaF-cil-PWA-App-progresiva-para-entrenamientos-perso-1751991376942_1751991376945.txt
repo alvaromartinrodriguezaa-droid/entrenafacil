@@ -1,0 +1,237 @@
+🏋️‍♂️ Especificación técnica completa: EntrenaFácil PWA
+📱 App progresiva para entrenamientos personales
+Tecnologías: HTML + CSS + JS, PHP, MySQL (solo si hay usuarios)
+Sin frameworks. Funciona en cualquier servidor Apache.
+Instalable como app móvil. Funciona offline.
+
+🗃️ Estructura del Proyecto
+bash
+Copiar
+Editar
+/root
+│
+├── index.html             # Dashboard principal
+├── train.html             # Modo entrenamiento (paso a paso)
+├── routine.html           # Gestor de rutinas
+├── history.html           # Historial de entrenos
+├── timer.html             # Herramientas (cronómetro / temporizador)
+├── calendar.html          # Vista de calendario completo
+│
+├── css/
+│   └── style.css          # Estilos globales
+│
+├── js/
+│   ├── app.js             # Funciones generales y navegación
+│   ├── train.js           # Lógica del modo entrenamiento
+│   ├── routines.js        # CRUD de rutinas
+│   ├── history.js         # Visualización del historial
+│   ├── calendar.js        # Mini y gran calendario
+│   ├── dataManager.js     # localStorage y fetch a PHP si aplica
+│
+├── php/
+│   ├── register.php       # Registro de usuario
+│   ├── login.php          # Login de usuario
+│   ├── saveRoutine.php    # Guardar rutina en servidor
+│   ├── loadRoutine.php    # Cargar rutina
+│   ├── saveSession.php    # Guardar sesión de entrenamiento
+│   └── loadHistory.php    # Cargar historial del usuario
+│
+├── manifest.json          # Configuración de la PWA
+├── service-worker.js      # Cache y offline
+🔐 Estructura MySQL (opcional)
+Base de datos: entrenafacil
+Tabla users
+sql
+Copiar
+Editar
+id INT PRIMARY KEY AUTO_INCREMENT  
+username VARCHAR(50) UNIQUE NOT NULL  
+email VARCHAR(100) UNIQUE  
+password_hash VARCHAR(255)  
+created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+Tabla routines
+sql
+Copiar
+Editar
+id INT AUTO_INCREMENT PRIMARY KEY  
+user_id INT  
+name VARCHAR(100)  
+data JSON  
+created_at DATETIME  
+FOREIGN KEY (user_id) REFERENCES users(id)
+Tabla sessions
+sql
+Copiar
+Editar
+id INT AUTO_INCREMENT PRIMARY KEY  
+user_id INT  
+routine_id INT NULL  
+notes TEXT  
+duration INT  
+trained_at DATETIME  
+FOREIGN KEY (user_id) REFERENCES users(id)  
+FOREIGN KEY (routine_id) REFERENCES routines(id)
+🧩 Módulos Front-End
+🧭 index.html – Dashboard
+Componentes:
+
+Calendario semanal compacto
+
+Rutina sugerida del día
+
+Botón “Iniciar entrenamiento”
+
+Progreso semanal
+
+Accesos rápidos: temporizador / historial
+
+🧱 routine.html – Gestor de Rutinas
+Funcionalidades:
+
+Crear rutina: nombre + lista de ejercicios
+
+Cada ejercicio: nombre, reps, series, descanso
+
+Guardar localmente o en servidor
+
+🚦 train.html – Modo Entrenamiento
+Modo paso a paso:
+
+Cargar rutina activa
+
+Mostrar cada ejercicio: reps, instrucciones
+
+Temporizador con pausa / continuar
+
+Al finalizar: registrar sesión
+
+🧾 history.html – Historial
+Funcionalidades:
+
+Listado de sesiones
+
+Filtro por fecha o rutina
+
+Estadísticas: tiempo total, frecuencia
+
+Exportar / importar datos JSON
+
+⏱ timer.html – Herramientas
+Incluye:
+
+Temporizador regresivo
+
+Cronómetro simple
+
+Presets rápidos (30s, 1min, etc.)
+
+📅 calendar.html – Calendario completo
+Vista mensual:
+
+Días con entrenos marcados
+
+Ver detalle de sesión al hacer clic
+
+Planificar entrenamientos futuros
+
+⚙️ Funcionalidad JavaScript
+app.js
+Control general de navegación
+
+Manejo de estados comunes
+
+train.js
+Control de paso a paso
+
+Temporizador entre ejercicios
+
+Registro automático
+
+routines.js
+Crear, editar, borrar rutinas
+
+Guardar en localStorage o PHP
+
+dataManager.js
+Abstracción de almacenamiento:
+
+Si hay sesión: usar fetch a PHP
+
+Si no hay usuarios: usar localStorage
+
+🔒 Autenticación PHP (opcional)
+register.php / login.php
+Registro con username, email, password
+
+Contraseñas con password_hash() y password_verify()
+
+Guardar sesión en $_SESSION
+
+Validación para todas las rutas PHP protegidas
+
+📦 PWA Support
+manifest.json
+json
+Copiar
+Editar
+{
+  "name": "EntrenaFácil",
+  "short_name": "Entrena",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#4CAF50",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}
+service-worker.js
+Cachear archivos estáticos
+
+Offline: /index.html, /train.html, JS y CSS
+
+Activar modo “offline first”
+
+🔁 Flujo del Usuario
+Registro / Login (si se usa backend)
+
+Llega al Dashboard
+
+Crea una rutina si no hay
+
+Pulsa “Iniciar entrenamiento”
+
+Realiza entreno guiado (modo entrenamiento)
+
+La sesión queda guardada (en local o servidor)
+
+Puede consultar historial, estadísticas, usar temporizador
+
+✅ IA Tasks para construir esta PWA
+Una IA puede construir esta PWA siguiendo estos pasos:
+
+Crear archivos base index.html, train.html, etc.
+
+Añadir navegación entre vistas (links o SPA ligero)
+
+Implementar routines.js para editar y guardar rutinas
+
+Crear train.js para entreno paso a paso
+
+Implementar history.js con estadísticas básicas
+
+Añadir temporizador y cronómetro en timer.html
+
+Agregar manifest.json y service-worker.js para PWA
+
+Si hay backend:
+
+Implementar register.php, login.php
+
+Crear conexión segura a MySQL
+
+Crear scripts de guardado de rutina y sesión

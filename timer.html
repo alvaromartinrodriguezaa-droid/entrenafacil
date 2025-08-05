@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="description" content="Herramientas de temporizador para entrenamientos">
+    <meta name="theme-color" content="#6366f1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="EntrenaFácil">
+    <title>EntrenaFácil - Temporizador</title>
+    <link href="https://cdn.replit.com/agent/bootstrap-agent-dark-theme.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark modern-navbar">
+        <div class="container">
+            <a class="navbar-brand modern-brand" href="index.html">
+                <div class="brand-icon">
+                    <i class="fas fa-dumbbell"></i>
+                </div>
+                <span class="brand-text">EntrenaFácil</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link modern-nav-link" href="index.html">
+                            <i class="fas fa-home me-2"></i>Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link modern-nav-link" href="routine.html">
+                            <i class="fas fa-list me-2"></i>Rutinas
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link modern-nav-link" href="history.html">
+                            <i class="fas fa-history me-2"></i>Historial
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active modern-nav-link" href="timer.html">
+                            <i class="fas fa-clock me-2"></i>Timer
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link modern-nav-link" href="calendar.html">
+                            <i class="fas fa-calendar me-2"></i>Calendario
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="page-header">
+                    <h1>Herramientas de Tiempo</h1>
+                    <p>Cronómetro y temporizador para tus entrenamientos</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Timer Tabs -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <ul class="nav nav-tabs" id="timerTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="countdown-tab" data-bs-toggle="tab" data-bs-target="#countdown" type="button" role="tab">
+                            <i class="fas fa-hourglass-half me-2"></i>Temporizador
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="stopwatch-tab" data-bs-toggle="tab" data-bs-target="#stopwatch" type="button" role="tab">
+                            <i class="fas fa-stopwatch me-2"></i>Cronómetro
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="tab-content" id="timerTabsContent">
+            <!-- Countdown Timer -->
+            <div class="tab-pane fade show active" id="countdown" role="tabpanel">
+                <div class="row">
+                    <div class="col-md-8 mx-auto">
+                        <div class="card">
+                            <div class="card-body text-center">
+                                <h2 class="display-1 mb-4" id="countdownDisplay">00:00</h2>
+                                
+                                <!-- Quick Presets -->
+                                <div class="row mb-4">
+                                    <div class="col-12">
+                                        <h6 class="mb-3">Presets Rápidos</h6>
+                                        <div class="d-flex flex-wrap justify-content-center gap-2">
+                                            <button class="btn btn-outline-secondary btn-sm preset-btn" data-seconds="30">30s</button>
+                                            <button class="btn btn-outline-secondary btn-sm preset-btn" data-seconds="60">1min</button>
+                                            <button class="btn btn-outline-secondary btn-sm preset-btn" data-seconds="90">1:30</button>
+                                            <button class="btn btn-outline-secondary btn-sm preset-btn" data-seconds="120">2min</button>
+                                            <button class="btn btn-outline-secondary btn-sm preset-btn" data-seconds="180">3min</button>
+                                            <button class="btn btn-outline-secondary btn-sm preset-btn" data-seconds="300">5min</button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Custom Timer Input -->
+                                <div class="row mb-4">
+                                    <div class="col-12">
+                                        <h6 class="mb-3">Tiempo Personalizado</h6>
+                                        <div class="d-flex justify-content-center align-items-center gap-2">
+                                            <input type="number" class="form-control form-control-sm" id="customMinutes" min="0" max="59" placeholder="Min" style="width: 80px;">
+                                            <span>:</span>
+                                            <input type="number" class="form-control form-control-sm" id="customSeconds" min="0" max="59" placeholder="Seg" style="width: 80px;">
+                                            <button class="btn btn-outline-success btn-sm" id="setCustomTimer">
+                                                <i class="fas fa-check"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Timer Controls -->
+                                <div class="d-flex justify-content-center gap-2 mb-4">
+                                    <button class="btn btn-success btn-lg" id="startCountdownBtn">
+                                        <i class="fas fa-play me-2"></i>Iniciar
+                                    </button>
+                                    <button class="btn btn-warning btn-lg" id="pauseCountdownBtn" style="display: none;">
+                                        <i class="fas fa-pause me-2"></i>Pausar
+                                    </button>
+                                    <button class="btn btn-danger btn-lg" id="resetCountdownBtn">
+                                        <i class="fas fa-stop me-2"></i>Reiniciar
+                                    </button>
+                                </div>
+
+                                <!-- Progress Bar -->
+                                <div class="progress mb-3">
+                                    <div class="progress-bar bg-success" id="countdownProgress" role="progressbar" style="width: 0%"></div>
+                                </div>
+
+                                <!-- Sound Toggle -->
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="soundToggle" checked>
+                                    <label class="form-check-label" for="soundToggle">
+                                        <i class="fas fa-volume-up me-1"></i>Sonido de alarma
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stopwatch -->
+            <div class="tab-pane fade" id="stopwatch" role="tabpanel">
+                <div class="row">
+                    <div class="col-md-8 mx-auto">
+                        <div class="card">
+                            <div class="card-body text-center">
+                                <h2 class="display-1 mb-4" id="stopwatchDisplay">00:00:00</h2>
+                                
+                                <!-- Stopwatch Controls -->
+                                <div class="d-flex justify-content-center gap-2 mb-4">
+                                    <button class="btn btn-success btn-lg" id="startStopwatchBtn">
+                                        <i class="fas fa-play me-2"></i>Iniciar
+                                    </button>
+                                    <button class="btn btn-warning btn-lg" id="pauseStopwatchBtn" style="display: none;">
+                                        <i class="fas fa-pause me-2"></i>Pausar
+                                    </button>
+                                    <button class="btn btn-info btn-lg" id="lapBtn" style="display: none;">
+                                        <i class="fas fa-flag me-2"></i>Vuelta
+                                    </button>
+                                    <button class="btn btn-danger btn-lg" id="resetStopwatchBtn">
+                                        <i class="fas fa-stop me-2"></i>Reiniciar
+                                    </button>
+                                </div>
+
+                                <!-- Lap Times -->
+                                <div id="lapTimes" class="text-start">
+                                    <h6 class="mb-3">Tiempos de Vuelta</h6>
+                                    <div class="list-group" id="lapList">
+                                        <!-- Lap times will be added here -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Timer Complete Modal -->
+    <div class="modal fade" id="timerCompleteModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">¡Tiempo Terminado!</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <i class="fas fa-bell fa-4x text-warning mb-3"></i>
+                    <h4>El temporizador ha terminado</h4>
+                    <p class="text-muted">Es hora de continuar con tu entrenamiento</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-success" data-bs-dismiss="modal">Entendido</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/dataManager.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            app.init();
+            initTimer();
+        });
+
+        // Timer state
+        let countdownInterval = null;
+        let stopwatchInterval = null;
+        let countdownTime = 0;
+        let originalCountdownTime = 0;
+        let stopwatchTime = 0;
+        let isCountdownRunning = false;
+        let isStopwatchRunning = false;
+        let lapCounter = 1;
+
+        function initTimer() {
+            // Preset buttons
+            document.querySelectorAll('.preset-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const seconds = parseInt(this.dataset.seconds);
+                    setCountdownTime(seconds);
+                });
+            });
+
+            // Custom timer
+            document.getElementById('setCustomTimer').addEventListener('click', function() {
+                const minutes = parseInt(document.getElementById('customMinutes').value) || 0;
+                const seconds = parseInt(document.getElementById('customSeconds').value) || 0;
+                setCountdownTime(minutes * 60 + seconds);
+            });
+
+            // Countdown controls
+            document.getElementById('startCountdownBtn').addEventListener('click', startCountdown);
+            document.getElementById('pauseCountdownBtn').addEventListener('click', pauseCountdown);
+            document.getElementById('resetCountdownBtn').addEventListener('click', resetCountdown);
+
+            // Stopwatch controls
+            document.getElementById('startStopwatchBtn').addEventListener('click', startStopwatch);
+            document.getElementById('pauseStopwatchBtn').addEventListener('click', pauseStopwatch);
+            document.getElementById('lapBtn').addEventListener('click', addLap);
+            document.getElementById('resetStopwatchBtn').addEventListener('click', resetStopwatch);
+
+            // Initialize displays
+            updateCountdownDisplay();
+            updateStopwatchDisplay();
+        }
+
+        function setCountdownTime(seconds) {
+            countdownTime = seconds;
+            originalCountdownTime = seconds;
+            updateCountdownDisplay();
+            updateCountdownProgress();
+        }
+
+        function startCountdown() {
+            if (countdownTime <= 0) return;
+            
+            isCountdownRunning = true;
+            document.getElementById('startCountdownBtn').style.display = 'none';
+            document.getElementById('pauseCountdownBtn').style.display = 'inline-block';
+            
+            countdownInterval = setInterval(() => {
+                countdownTime--;
+                updateCountdownDisplay();
+                updateCountdownProgress();
+                
+                if (countdownTime <= 0) {
+                    completeCountdown();
+                }
+            }, 1000);
+        }
+
+        function pauseCountdown() {
+            isCountdownRunning = false;
+            clearInterval(countdownInterval);
+            document.getElementById('startCountdownBtn').style.display = 'inline-block';
+            document.getElementById('pauseCountdownBtn').style.display = 'none';
+        }
+
+        function resetCountdown() {
+            isCountdownRunning = false;
+            clearInterval(countdownInterval);
+            countdownTime = originalCountdownTime;
+            updateCountdownDisplay();
+            updateCountdownProgress();
+            document.getElementById('startCountdownBtn').style.display = 'inline-block';
+            document.getElementById('pauseCountdownBtn').style.display = 'none';
+        }
+
+        function completeCountdown() {
+            isCountdownRunning = false;
+            clearInterval(countdownInterval);
+            document.getElementById('startCountdownBtn').style.display = 'inline-block';
+            document.getElementById('pauseCountdownBtn').style.display = 'none';
+            
+            // Play sound if enabled
+            if (document.getElementById('soundToggle').checked) {
+                playAlarmSound();
+            }
+            
+            // Show completion modal
+            const modal = new bootstrap.Modal(document.getElementById('timerCompleteModal'));
+            modal.show();
+        }
+
+        function updateCountdownDisplay() {
+            const minutes = Math.floor(countdownTime / 60);
+            const seconds = countdownTime % 60;
+            document.getElementById('countdownDisplay').textContent = 
+                `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        function updateCountdownProgress() {
+            if (originalCountdownTime > 0) {
+                const progress = ((originalCountdownTime - countdownTime) / originalCountdownTime) * 100;
+                document.getElementById('countdownProgress').style.width = progress + '%';
+            }
+        }
+
+        function startStopwatch() {
+            isStopwatchRunning = true;
+            document.getElementById('startStopwatchBtn').style.display = 'none';
+            document.getElementById('pauseStopwatchBtn').style.display = 'inline-block';
+            document.getElementById('lapBtn').style.display = 'inline-block';
+            
+            stopwatchInterval = setInterval(() => {
+                stopwatchTime++;
+                updateStopwatchDisplay();
+            }, 10); // Update every 10ms for more precision
+        }
+
+        function pauseStopwatch() {
+            isStopwatchRunning = false;
+            clearInterval(stopwatchInterval);
+            document.getElementById('startStopwatchBtn').style.display = 'inline-block';
+            document.getElementById('pauseStopwatchBtn').style.display = 'none';
+            document.getElementById('lapBtn').style.display = 'none';
+        }
+
+        function resetStopwatch() {
+            isStopwatchRunning = false;
+            clearInterval(stopwatchInterval);
+            stopwatchTime = 0;
+            lapCounter = 1;
+            updateStopwatchDisplay();
+            document.getElementById('lapList').innerHTML = '';
+            document.getElementById('startStopwatchBtn').style.display = 'inline-block';
+            document.getElementById('pauseStopwatchBtn').style.display = 'none';
+            document.getElementById('lapBtn').style.display = 'none';
+        }
+
+        function addLap() {
+            const lapTime = formatStopwatchTime(stopwatchTime);
+            const lapItem = document.createElement('div');
+            lapItem.className = 'list-group-item d-flex justify-content-between align-items-center';
+            lapItem.innerHTML = `
+                <span>Vuelta ${lapCounter}</span>
+                <span class="badge bg-primary">${lapTime}</span>
+            `;
+            document.getElementById('lapList').appendChild(lapItem);
+            lapCounter++;
+        }
+
+        function updateStopwatchDisplay() {
+            document.getElementById('stopwatchDisplay').textContent = formatStopwatchTime(stopwatchTime);
+        }
+
+        function formatStopwatchTime(time) {
+            const minutes = Math.floor(time / 6000);
+            const seconds = Math.floor((time % 6000) / 100);
+            const centiseconds = time % 100;
+            return `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}:${centiseconds.toString().padStart(2, '0')}`;
+        }
+
+        function playAlarmSound() {
+            // Create a simple beep sound using Web Audio API
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            oscillator.frequency.value = 800;
+            oscillator.type = 'sine';
+            
+            gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 1);
+            
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + 1);
+        }
+    </script>
+</body>
+</html>

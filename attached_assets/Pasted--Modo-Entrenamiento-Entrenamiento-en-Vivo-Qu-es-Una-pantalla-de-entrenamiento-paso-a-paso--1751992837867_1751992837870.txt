@@ -1,0 +1,65 @@
+🎯 Modo Entrenamiento (Entrenamiento en Vivo)
+📌 ¿Qué es?
+Una pantalla de entrenamiento paso a paso, donde el usuario ejecuta una rutina que ha creado previamente. Muestra los ejercicios, los tiempos, repeticiones, descansos y ayuda a guiar el entrenamiento en tiempo real.
+
+✅ Objetivos del Modo Entrenamiento
+Guiar al usuario a través de su rutina paso por paso.
+
+Mostrar ejercicio actual, instrucciones y tiempo restante.
+
+Incluir pausas automáticas (descansos) entre ejercicios.
+
+Permitir pasar al siguiente ejercicio manualmente.
+
+Reproducir sonidos o vibraciones (si es posible) como señal.
+
+🧱 Estructura de la Pantalla /train.html
+plaintext
+Copiar
+Editar
++---------------------------------------------+
+| 🏋️ Entrenamiento: "Full Body A"             |
++---------------------------------------------+
+| Ejercicio 1/6                                |
+| 🔹 Sentadillas con peso                     |
+| 🔁 3 series - 12 repeticiones               |
+| ⏱️ Descanso entre series: 60s               |
++---------------------------------------------+
+| ▶️ Comenzar serie                            |
+| 🔁 Siguiente | ⏸ Pausar | 🛑 Terminar        |
++---------------------------------------------+
+| ⏳ Temporizador en pantalla grande          |
++---------------------------------------------+
+| 📝 Notas rápidas: ____________________      |
++---------------------------------------------+
+⚙️ Funcionalidades clave del Modo Entrenamiento
+1. 📋 Carga de rutina seleccionada
+La rutina se carga desde localStorage o archivo JSON.
+
+Se muestran los ejercicios secuenciales con datos relevantes.
+
+2. ⏱️ Temporizador integrado
+Para descanso y duración del ejercicio (si aplica).
+
+Botones: Iniciar, Pausar, Terminar ejercicio.
+
+3. 📤 Registro automático
+Al finalizar cada ejercicio, se guarda la fecha y duración.
+
+Se puede escribir una nota rápida durante la sesión.
+
+4. 🔁 Control manual y automático
+Opción de avanzar manualmente.
+
+Opción de pasar automáticamente tras tiempo configurado.
+
+5. 📳 Notificaciones o vibraciones locales (opcional)
+Sonido o vibración al terminar un set o descanso.
+
+🔌 Integración con el resto del sistema
+Función	Cómo se conecta
+Selección de rutina	Desde Dashboard o /routine.html
+Registro de sesión	Al terminar, crea un nuevo registro en el historial
+Estadísticas	Datos del modo entrenamiento alimentan las gráficas
+Calendario	Se marca el día como entrenado automáticamente
+Exportación de datos	La sesión queda guardada para respaldo

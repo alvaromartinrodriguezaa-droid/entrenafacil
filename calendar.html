@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="description" content="Planifica y organiza tus entrenamientos en el calendario">
+    <meta name="theme-color" content="#6366f1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="EntrenaFácil">
+    <title>EntrenaFácil - Calendario</title>
+    <link href="https://cdn.replit.com/agent/bootstrap-agent-dark-theme.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark modern-navbar">
+        <div class="container">
+            <a class="navbar-brand modern-brand" href="index.html">
+                <div class="brand-icon">
+                    <i class="fas fa-dumbbell"></i>
+                </div>
+                <span class="brand-text">EntrenaFácil</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link modern-nav-link" href="index.html">
+                            <i class="fas fa-home me-2"></i>Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link modern-nav-link" href="routine.html">
+                            <i class="fas fa-list me-2"></i>Rutinas
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link modern-nav-link" href="history.html">
+                            <i class="fas fa-history me-2"></i>Historial
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link modern-nav-link" href="timer.html">
+                            <i class="fas fa-clock me-2"></i>Timer
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active modern-nav-link" href="calendar.html">
+                            <i class="fas fa-calendar me-2"></i>Calendario
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="page-header">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h1>Calendario de Entrenamientos</h1>
+                            <p>Planifica y organiza tus sesiones de entrenamiento</p>
+                        </div>
+                        <button class="btn btn-success btn-lg" data-bs-toggle="modal" data-bs-target="#planWorkoutModal">
+                            <i class="fas fa-plus me-2"></i>Planificar Entrenamiento
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Calendar Navigation -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <button class="btn btn-outline-secondary" id="prevMonth">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <h4 class="mb-0" id="currentMonth">Enero 2024</h4>
+                            <button class="btn btn-outline-secondary" id="nextMonth">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Calendar Grid -->
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="calendar-grid" id="calendarGrid">
+                            <!-- Calendar will be populated here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Calendar Legend -->
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body">
+                        <h6 class="mb-3">Leyenda</h6>
+                        <div class="d-flex flex-wrap gap-3">
+                            <div class="d-flex align-items-center">
+                                <div class="calendar-legend-item bg-success me-2"></div>
+                                <span>Entrenamiento completado</span>
+                            </div>
+                            <div class="d-flex align-items-center">
+                                <div class="calendar-legend-item bg-warning me-2"></div>
+                                <span>Entrenamiento planificado</span>
+                            </div>
+                            <div class="d-flex align-items-center">
+                                <div class="calendar-legend-item bg-info me-2"></div>
+                                <span>Día actual</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Plan Workout Modal -->
+    <div class="modal fade" id="planWorkoutModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Planificar Entrenamiento</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="planWorkoutForm">
+                        <div class="mb-3">
+                            <label for="workoutDate" class="form-label">Fecha</label>
+                            <input type="date" class="form-control" id="workoutDate" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="workoutRoutine" class="form-label">Rutina</label>
+                            <select class="form-select" id="workoutRoutine" required>
+                                <option value="">Selecciona una rutina</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="workoutTime" class="form-label">Hora (opcional)</label>
+                            <input type="time" class="form-control" id="workoutTime">
+                        </div>
+                        <div class="mb-3">
+                            <label for="workoutNotes" class="form-label">Notas</label>
+                            <textarea class="form-control" id="workoutNotes" rows="3" placeholder="Recordatorios o notas especiales..."></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-success" id="savePlannedWorkout">
+                        <i class="fas fa-save me-2"></i>Guardar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Day Details Modal -->
+    <div class="modal fade" id="dayDetailsModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="dayDetailsTitle">Detalles del Día</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="dayDetailsContent">
+                    <!-- Day details will be populated here -->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/dataManager.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/calendar.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            app.init();
+            calendar.init();
+        });
+    </script>
+</body>
+</html>

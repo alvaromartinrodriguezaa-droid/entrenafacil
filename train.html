@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="description" content="Modo de entrenamiento paso a paso">
+    <meta name="theme-color" content="#6366f1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="EntrenaFácil">
+    <title>EntrenaFácil - Entrenamiento</title>
+    <link href="https://cdn.replit.com/agent/bootstrap-agent-dark-theme.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark modern-navbar">
+        <div class="container">
+            <a class="navbar-brand modern-brand" href="index.html">
+                <div class="brand-icon">
+                    <i class="fas fa-dumbbell"></i>
+                </div>
+                <span class="brand-text">EntrenaFácil</span>
+            </a>
+            <div class="navbar-nav ms-auto">
+                <button class="btn btn-outline-light btn-sm modern-btn" id="exitTrainingBtn">
+                    <i class="fas fa-times me-1"></i>Salir
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <!-- Training Header -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h5 class="card-title mb-1" id="routineName">Rutina de Entrenamiento</h5>
+                                <p class="text-muted mb-0">
+                                    <span id="currentExerciseNum">1</span> de <span id="totalExercises">1</span> ejercicios
+                                </p>
+                            </div>
+                            <div class="text-end">
+                                <div class="h4 mb-0" id="sessionTimer">00:00</div>
+                                <small class="text-muted">Tiempo total</small>
+                            </div>
+                        </div>
+                        <div class="progress mt-3">
+                            <div class="progress-bar bg-success" role="progressbar" id="progressBar" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Exercise Display -->
+        <div class="row" id="exerciseDisplay">
+            <!-- Exercise details will be populated here -->
+        </div>
+
+        <!-- Timer Display -->
+        <div class="row mb-4" id="timerDisplay" style="display: none;">
+            <div class="col-12">
+                <div class="card text-center modern-timer-card">
+                    <div class="card-body py-5">
+                        <div class="timer-icon-container">
+                            <i class="fas fa-clock timer-icon"></i>
+                        </div>
+                        <div class="timer-display-container">
+                            <h1 class="display-1 mb-3 fw-bold timer-countdown" id="timerCountdown">00:00</h1>
+                            <div class="timer-progress-ring">
+                                <svg class="progress-ring" width="120" height="120">
+                                    <circle class="progress-ring-circle" cx="60" cy="60" r="45"></circle>
+                                </svg>
+                            </div>
+                        </div>
+                        <h3 class="mb-4 timer-label" id="timerLabel">Descanso</h3>
+                        <div class="d-flex justify-content-center gap-3">
+                            <button class="btn btn-warning btn-lg modern-btn" id="pauseTimerBtn">
+                                <i class="fas fa-pause me-2"></i>Pausar
+                            </button>
+                            <button class="btn btn-success btn-lg modern-btn" id="skipTimerBtn">
+                                <i class="fas fa-forward me-2"></i>Saltar
+                            </button>
+                        </div>
+                        <div class="mt-4">
+                            <small class="text-light opacity-75">Toca para pausar o saltar el descanso</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Workout Complete -->
+        <div class="row" id="workoutComplete" style="display: none;">
+            <div class="col-12">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <i class="fas fa-trophy fa-4x text-warning mb-3"></i>
+                        <h2 class="mb-3">¡Entrenamiento Completado!</h2>
+                        <p class="text-muted mb-4">Has completado toda la rutina. ¡Excelente trabajo!</p>
+                        
+                        <div class="row text-center mb-4">
+                            <div class="col-4">
+                                <div class="border-end">
+                                    <h4 class="text-success mb-1" id="completedExercises">0</h4>
+                                    <small class="text-muted">Ejercicios</small>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="border-end">
+                                    <h4 class="text-info mb-1" id="totalDuration">0</h4>
+                                    <small class="text-muted">Minutos</small>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <h4 class="text-warning mb-1" id="caloriesBurned">0</h4>
+                                <small class="text-muted">Calorías</small>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="sessionNotes" class="form-label">Notas de la sesión (opcional)</label>
+                            <textarea class="form-control" id="sessionNotes" rows="3" placeholder="¿Cómo te sentiste? ¿Alguna observación?"></textarea>
+                        </div>
+
+                        <div class="d-flex justify-content-center gap-2">
+                            <button class="btn btn-success" id="saveSessionBtn">
+                                <i class="fas fa-save me-2"></i>Guardar Sesión
+                            </button>
+                            <a href="index.html" class="btn btn-outline-secondary">
+                                <i class="fas fa-home me-2"></i>Volver al Dashboard
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- No Routine Selected -->
+        <div class="row" id="noRoutineSelected">
+            <div class="col-12">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <i class="fas fa-exclamation-triangle fa-3x text-warning mb-3"></i>
+                        <h4>No hay rutina seleccionada</h4>
+                        <p class="text-muted mb-4">Selecciona una rutina para comenzar a entrenar</p>
+                        <a href="routine.html" class="btn btn-success">
+                            <i class="fas fa-list me-2"></i>Ver Rutinas
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Exercise Template -->
+    <template id="exerciseTemplate">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <h3 class="card-title mb-3" id="exerciseName">Ejercicio</h3>
+                            <p class="text-muted mb-3" id="exerciseInstructions">Instrucciones del ejercicio</p>
+                            
+                            <div class="row text-center mb-4">
+                                <div class="col-3">
+                                    <div class="border-end">
+                                        <h5 class="text-success mb-1" id="exerciseSets">3</h5>
+                                        <small class="text-muted">Series</small>
+                                    </div>
+                                </div>
+                                <div class="col-3">
+                                    <div class="border-end">
+                                        <h5 class="text-info mb-1" id="exerciseReps">10</h5>
+                                        <small class="text-muted">Reps</small>
+                                    </div>
+                                </div>
+                                <div class="col-3">
+                                    <div class="border-end">
+                                        <h5 class="text-warning mb-1" id="exerciseWeight">-</h5>
+                                        <small class="text-muted">Peso (kg)</small>
+                                    </div>
+                                </div>
+                                <div class="col-3">
+                                    <h5 class="text-danger mb-1" id="exerciseRest">60</h5>
+                                    <small class="text-muted">Descanso (s)</small>
+                                </div>
+                            </div>
+
+                            <!-- Quick Notes -->
+                            <div class="mb-3">
+                                <label for="quickNotes" class="form-label small">Notas rápidas (opcional)</label>
+                                <input type="text" class="form-control form-control-sm" id="quickNotes" placeholder="Ej: Peso muy fácil, subir la próxima vez...">
+                            </div>
+
+                            <div class="d-flex justify-content-center gap-2">
+                                <button class="btn btn-success btn-lg" id="completeExerciseBtn">
+                                    <i class="fas fa-check me-2"></i>Completar Ejercicio
+                                </button>
+                                <button class="btn btn-outline-warning" id="skipExerciseBtn">
+                                    <i class="fas fa-forward me-2"></i>Saltar
+                                </button>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card bg-light">
+                                <div class="card-body">
+                                    <h6 class="card-title">Serie Actual</h6>
+                                    <div class="text-center mb-3">
+                                        <span class="h2" id="currentSet">1</span>
+                                        <span class="text-muted"> de </span>
+                                        <span class="h2" id="totalSets">3</span>
+                                    </div>
+                                    <div class="d-grid gap-2">
+                                        <button class="btn btn-primary" id="completeSetBtn">
+                                            <i class="fas fa-check me-1"></i>Serie Completada
+                                        </button>
+                                        <button class="btn btn-outline-secondary btn-sm" id="restTimerBtn">
+                                            <i class="fas fa-clock me-1"></i>Iniciar Descanso
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/dataManager.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/train.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            app.init();
+            train.init();
+        });
+    </script>
+</body>
+</html>
